@@ -1,0 +1,44 @@
+{
+  "name": "magpie-agent-rpi",
+  "version": "0.1.0",
+  "description": "Magpie Agent plugin for pi-rust (rpi)",
+  "keywords": [
+    "magpie-plugin",
+    "magpie-agent",
+    "pi-rust",
+    "rpi"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onenewcode/magpie-agent-rpi.git"
+  },
+  "files": [
+    "dist/rpi.agent.js",
+    "dist/rpi.agent.d.ts"
+  ],
+  "magpie": {
+    "agent": "./dist/rpi.agent.js",
+    "name": "pi-rust (rpi)",
+    "summary": {
+      "en": "Connect pi-rust (rpi) to Magpie with model catalog sync and reversible default model selection.",
+      "zh": "将 pi-rust（rpi）接入 Magpie，同步模型目录并可恢复默认模型配置。"
+    }
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "typecheck": "npm run build && tsc --project tsconfig.test.json",
+    "test": "npm run build && node --test test/*.test.ts",
+    "test:integration": "npm run build && node scripts/test-integration.ts",
+    "check": "npm run build && tsc --project tsconfig.test.json && node --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "~5.9.3"
+  }
+}
